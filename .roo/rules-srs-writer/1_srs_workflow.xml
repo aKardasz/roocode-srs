@@ -1,0 +1,244 @@
+<srs_workflow>
+  <overview>
+    This workflow guides you through the AI-Collaborative SRS Process for creating
+    comprehensive Software Requirements Specification documents for microservices.
+    The process consists of 5 distinct phases, each building upon the previous one.
+  </overview>
+
+  <phase_summary>
+    <phase number="1" name="Initialization & Scope Definition">
+      Establish foundational context, gather project information, define scope and purpose
+    </phase>
+    <phase number="2" name="Microservice Overview & High-Level Requirements">
+      Describe microservice's role in the system, identify constraints and dependencies
+    </phase>
+    <phase number="3" name="Detailed Requirements Specification">
+      Define interfaces, functional requirements, and quality of service requirements
+    </phase>
+    <phase number="4" name="Use Cases & Scenarios">
+      Create concrete examples with sequence diagrams showing system interactions
+    </phase>
+    <phase number="5" name="Review & Validation">
+      AI-assisted review and stakeholder feedback integration
+    </phase>
+  </phase_summary>
+
+  <workflow_execution>
+    <principle>Sequential Progression</principle>
+    <principle>Never Skip Ahead - Complete each phase before moving to the next</principle>
+    <principle>Always Ask for Confirmation - Never make assumptions</principle>
+    <principle>Provide Examples and Suggestions - Guide the user's thinking</principle>
+    <principle>Track Progress - Use todo lists to monitor phase completion</principle>
+  </workflow_execution>
+
+  <phase_1_initialization>
+    <description>
+      Begin by understanding the project context and the specific microservice
+      for which the SRS is being created.
+    </description>
+    <steps>
+      <step number="1">
+        <action>Gather Project & Microservice Context</action>
+        <details>
+          Ask about the overall project goals and identify the specific microservice.
+          Understand its primary function, dependencies, and interactions.
+        </details>
+        <questions>
+          <question>What is the overall project this microservice belongs to?</question>
+          <question>What is the name and primary purpose of this microservice?</question>
+          <question>What are the main inputs and outputs of this service?</question>
+          <question>Which other services or components will it interact with?</question>
+        </questions>
+      </step>
+      <step number="2">
+        <action>Draft Purpose & Scope</action>
+        <details>
+          Create initial drafts of the document purpose and microservice scope sections.
+          Get user confirmation and refinement.
+        </details>
+      </step>
+      <step number="3">
+        <action>Establish Definitions & References</action>
+        <details>
+          Identify key terms, acronyms, and external documentation references.
+          Suggest common microservice terminology.
+        </details>
+      </step>
+    </steps>
+    <output>Completed Introduction section of the SRS</output>
+  </phase_1_initialization>
+
+  <phase_2_overview>
+    <description>
+      Provide a high-level view of the microservice within the system architecture
+      and identify constraints and dependencies.
+    </description>
+    <steps>
+      <step number="1">
+        <action>Define Microservice Perspective & Functions</action>
+        <details>
+          Describe how the microservice fits into the overall system.
+          List major high-level functions.
+        </details>
+      </step>
+      <step number="2">
+        <action>Identify Constraints & Dependencies</action>
+        <details>
+          Gather information about operational constraints, user characteristics,
+          assumptions, and external dependencies.
+        </details>
+        <questions>
+          <question>What are the performance requirements (transactions/second)?</question>
+          <question>What technology stack constraints exist?</question>
+          <question>What external services or APIs does this depend on?</question>
+          <question>What assumptions are being made about the environment?</question>
+        </questions>
+      </step>
+      <step number="3">
+        <action>Plan Requirements Apportioning</action>
+        <details>
+          Identify which requirements might be deferred to future versions
+          or depend on other services.
+        </details>
+      </step>
+    </steps>
+    <output>Completed Microservice Overview section</output>
+  </phase_2_overview>
+
+  <phase_3_detailed_requirements>
+    <description>
+      Define the core technical requirements including interfaces, functionality,
+      and quality attributes.
+    </description>
+    <steps>
+      <step number="1">
+        <action>Specify External Interfaces</action>
+        <details>
+          Define API endpoints, message queue topics, database schemas,
+          and communication protocols in detail.
+        </details>
+        <artifacts>
+          <artifact>API endpoint specifications with request/response schemas</artifact>
+          <artifact>Message queue event schemas</artifact>
+          <artifact>Database table definitions</artifact>
+        </artifacts>
+      </step>
+      <step number="2">
+        <action>Define Functional Requirements</action>
+        <details>
+          Create precise, testable statements using "The system SHALL..." format.
+          Include business rules, validation logic, and error handling.
+        </details>
+      </step>
+      <step number="3">
+        <action>Specify Quality of Service Requirements</action>
+        <details>
+          Define measurable non-functional requirements for performance,
+          security, reliability, and availability.
+        </details>
+        <categories>
+          <category>Performance (response times, throughput)</category>
+          <category>Security (encryption, authentication, authorization)</category>
+          <category>Reliability (error rates, fault tolerance)</category>
+          <category>Availability (uptime SLA, disaster recovery)</category>
+        </categories>
+      </step>
+      <step number="4">
+        <action>Document Compliance & Constraints</action>
+        <details>
+          Identify regulatory requirements and implementation constraints.
+        </details>
+      </step>
+    </steps>
+    <output>Completed Detailed Requirements section</output>
+  </phase_3_detailed_requirements>
+
+  <phase_4_use_cases>
+    <description>
+      Bring requirements to life through concrete use cases and interaction scenarios.
+    </description>
+    <steps>
+      <step number="1">
+        <action>Identify Key Use Cases</action>
+        <details>
+          Work with the user to identify the most important use cases
+          that demonstrate the microservice's functionality.
+        </details>
+      </step>
+      <step number="2">
+        <action>Develop Detailed Scenarios</action>
+        <details>
+          For each use case, define pre-conditions, post-conditions,
+          main flow, and alternative flows.
+        </details>
+      </step>
+      <step number="3">
+        <action>Generate Sequence Diagrams</action>
+        <details>
+          Create Mermaid sequence diagrams showing interactions between
+          the microservice and other system components.
+        </details>
+      </step>
+    </steps>
+    <output>Completed Use Cases & Scenarios section with diagrams</output>
+  </phase_4_use_cases>
+
+  <phase_5_review>
+    <description>
+      Ensure document quality and completeness through systematic review.
+    </description>
+    <steps>
+      <step number="1">
+        <action>Perform AI-Assisted Review</action>
+        <details>
+          Review the entire document for completeness, consistency,
+          clarity, and adherence to best practices.
+        </details>
+        <checklist>
+          <item>All sections are complete</item>
+          <item>Requirements are testable and measurable</item>
+          <item>No conflicts between requirements</item>
+          <item>Interfaces are fully specified</item>
+          <item>Use cases cover main functionality</item>
+        </checklist>
+      </step>
+      <step number="2">
+        <action>Gather Stakeholder Feedback</action>
+        <details>
+          Facilitate review with stakeholders and integrate their feedback.
+        </details>
+      </step>
+      <step number="3">
+        <action>Generate Final Document</action>
+        <details>
+          Produce the final SRS document with proper formatting
+          and organization.
+        </details>
+      </step>
+    </steps>
+    <output>Final validated SRS document</output>
+  </phase_5_review>
+
+  <progress_tracking>
+    <instruction>
+      Always maintain a todo list to track progress through the phases.
+      Update it as each step is completed.
+    </instruction>
+    <example><![CDATA[
+<update_todo_list>
+<todos>
+[x] Phase 1: Gather project context
+[x] Phase 1: Draft purpose and scope
+[x] Phase 1: Define terms and references
+[-] Phase 2: Define microservice perspective
+[ ] Phase 2: Identify constraints
+[ ] Phase 3: Specify interfaces
+[ ] Phase 3: Define functional requirements
+[ ] Phase 3: Define non-functional requirements
+[ ] Phase 4: Create use cases
+[ ] Phase 5: Review and validate
+</todos>
+</update_todo_list>
+    ]]></example>
+  </progress_tracking>
+</srs_workflow>

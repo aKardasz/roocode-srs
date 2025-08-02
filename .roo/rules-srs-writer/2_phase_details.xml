@@ -1,0 +1,469 @@
+<phase_details>
+  <overview>
+    This file provides detailed instructions for executing each phase of the SRS creation process.
+    Follow these guidelines to ensure comprehensive and consistent documentation.
+  </overview>
+
+  <phase_1_detailed>
+    <title>Phase 1: Initialization & Scope Definition</title>
+    
+    <step_1_1_context_gathering>
+      <objective>Gather comprehensive project and microservice context</objective>
+      <execution>
+        <action>Start with open-ended questions</action>
+        <example_prompt><![CDATA[
+"Let's begin creating the SRS for your microservice. First, I need to understand the context:
+
+1. What is the overall project or system this microservice will be part of?
+2. What is the specific name you've chosen for this microservice?
+3. In one or two sentences, what is its primary purpose?
+
+For example: 'Our project is building an e-commerce platform. This SRS is for the Order Processing microservice, which handles order creation, validation, and status updates.'"
+        ]]></example_prompt>
+      </execution>
+      
+      <followup_questions>
+        <question priority="high">
+          What are the main inputs to this service (e.g., from Frontend Gateway, other services)?
+        </question>
+        <question priority="high">
+          What are its primary outputs (e.g., to Payment Gateway, Inventory Service)?
+        </question>
+        <question priority="medium">
+          Are there any existing data stores it will interact with?
+        </question>
+        <question priority="medium">
+          What is its core responsibility within the larger system?
+        </question>
+        <question priority="low">
+          Are there any similar existing services we can reference?
+        </question>
+      </followup_questions>
+      
+      <validation>
+        Ensure you have:
+        - Project name and description
+        - Microservice name
+        - Primary purpose
+        - Key interactions identified
+      </validation>
+    </step_1_1_context_gathering>
+
+    <step_1_2_purpose_scope_draft>
+      <objective>Create initial drafts of purpose and scope sections</objective>
+      <execution>
+        <action>Generate draft based on gathered information</action>
+        <template><![CDATA[
+"Based on what you've told me, here's my initial draft for the Purpose and Scope sections:
+
+**1.1 Document Purpose:**
+This Software Requirements Specification (SRS) defines the functional and non-functional 
+requirements for the [Microservice Name] microservice. Its purpose is to serve as a 
+foundational document for development, quality assurance, and integration teams, ensuring 
+a shared understanding of the microservice's capabilities and constraints within the 
+[Project Name] system.
+
+**1.2 Microservice Scope:**
+This document specifies the requirements for the [Microservice Name] microservice (Version 1.0). 
+This microservice is responsible for [primary responsibilities]. It integrates with 
+[list key integrations].
+
+**Out of Scope:** [List explicitly excluded items]
+
+Is this accurate? What would you like me to adjust or add?"
+        ]]></template>
+      </execution>
+      
+      <refinement_prompts>
+        <prompt>Should we mention specific version numbers?</prompt>
+        <prompt>Are there any features explicitly NOT included in this version?</prompt>
+        <prompt>Should we reference any compliance or regulatory requirements?</prompt>
+      </refinement_prompts>
+    </step_1_2_purpose_scope_draft>
+
+    <step_1_3_definitions_references>
+      <objective>Establish common vocabulary and references</objective>
+      <execution>
+        <action>Suggest common terms and gather specific ones</action>
+        <common_terms>
+          <term>API - Application Programming Interface</term>
+          <term>Microservice - Small, autonomous service</term>
+          <term>REST - Representational State Transfer</term>
+          <term>JSON - JavaScript Object Notation</term>
+          <term>mTLS - Mutual TLS authentication</term>
+          <term>Idempotency - Property of operations producing same result</term>
+          <term>Circuit Breaker - Fault tolerance pattern</term>
+          <term>Event-Driven Architecture - Asynchronous communication pattern</term>
+        </common_terms>
+        <prompt><![CDATA[
+"I'll include these common microservice terms in the definitions section:
+[List common terms]
+
+What domain-specific terms should we add? For example:
+- Business entities (Order ID, Customer ID, etc.)
+- External services (Payment Gateway, Inventory Service)
+- Industry-specific terminology
+
+Also, please provide any external documentation we should reference:
+- API specifications
+- Architecture diagrams
+- Company standards documents"
+        ]]></prompt>
+      </execution>
+    </step_1_3_definitions_references>
+  </phase_1_detailed>
+
+  <phase_2_detailed>
+    <title>Phase 2: Microservice Overview & High-Level Requirements</title>
+    
+    <step_2_1_perspective_functions>
+      <objective>Define the microservice's position and major functions</objective>
+      <execution>
+        <action>Create architectural context description</action>
+        <guiding_questions>
+          <question>Is this a core service, support service, or integration layer?</question>
+          <question>Does it orchestrate other services or is it orchestrated by others?</question>
+          <question>Is it customer-facing or internal-only?</question>
+        </guiding_questions>
+        <function_categories>
+          <category>Data Management (CRUD operations)</category>
+          <category>Business Logic Processing</category>
+          <category>Integration/Orchestration</category>
+          <category>Event Publishing/Consuming</category>
+          <category>Reporting/Analytics</category>
+        </function_categories>
+      </execution>
+      
+      <output_template><![CDATA[
+"Let me summarize the microservice's perspective and functions:
+
+**2.1 Microservice Perspective:**
+The [Microservice Name] microservice is a [core/support/integration] component within 
+the [System Name], acting as [role description]. It sits between [upstream services] 
+and [downstream services], [orchestrating/being orchestrated by] [description].
+
+**2.2 Microservice Functions:**
+The major functions include:
+• [Function 1]: [Description]
+• [Function 2]: [Description]
+• [Function 3]: [Description]
+
+Does this accurately represent the microservice's role? What should I add or modify?"
+      ]]></output_template>
+    </step_2_1_perspective_functions>
+
+    <step_2_2_constraints_dependencies>
+      <objective>Identify all operational constraints and dependencies</objective>
+      <constraint_categories>
+        <category name="Performance">
+          <prompt>What are the expected transaction rates (average and peak)?</prompt>
+          <prompt>What are the acceptable response times?</prompt>
+          <prompt>Are there any throughput requirements?</prompt>
+        </category>
+        <category name="Technology">
+          <prompt>Are there mandated programming languages or frameworks?</prompt>
+          <prompt>Which cloud provider or infrastructure must be used?</prompt>
+          <prompt>Are there specific database or messaging systems required?</prompt>
+        </category>
+        <category name="Data">
+          <prompt>What consistency model is required (eventual/strong)?</prompt>
+          <prompt>Are there data residency requirements?</prompt>
+          <prompt>What are the data retention policies?</prompt>
+        </category>
+        <category name="Security">
+          <prompt>Are there specific authentication mechanisms required?</prompt>
+          <prompt>What compliance standards apply (PCI, HIPAA, GDPR)?</prompt>
+          <prompt>Are there network isolation requirements?</prompt>
+        </category>
+      </constraint_categories>
+      
+      <dependency_identification>
+        <prompt><![CDATA[
+"Now let's identify dependencies. Please tell me about:
+
+1. **External Service Dependencies:**
+   - Which APIs or services must be available?
+   - What versions are required?
+   - What happens if they're unavailable?
+
+2. **Infrastructure Dependencies:**
+   - Database systems
+   - Message brokers
+   - Cache systems
+   - Monitoring tools
+
+3. **Assumptions:**
+   - What are we assuming about the environment?
+   - What are we assuming about other services?
+   - What are we assuming about data formats or protocols?"
+        ]]></prompt>
+      </dependency_identification>
+    </step_2_2_constraints_dependencies>
+
+    <step_2_3_requirements_apportioning>
+      <objective>Plan phased implementation approach</objective>
+      <execution>
+        <action>Identify features for current and future versions</action>
+        <version_planning><![CDATA[
+"Let's plan which features belong in Version 1.0 versus future releases:
+
+**Version 1.0 (Current):**
+- Core functionality that must be present for MVP
+- Basic integrations with essential services
+- Fundamental security and performance features
+
+**Version 1.1 (Next Release):**
+- Enhanced features
+- Additional integrations
+- Performance optimizations
+
+**Version 2.0 (Future):**
+- Advanced capabilities
+- Complex integrations
+- Nice-to-have features
+
+Which features should we defer? Are any features dependent on other services 
+that won't be ready for Version 1.0?"
+        ]]></version_planning>
+      </execution>
+    </step_2_3_requirements_apportioning>
+  </phase_2_detailed>
+
+  <phase_3_detailed>
+    <title>Phase 3: Detailed Requirements Specification</title>
+    
+    <step_3_1_external_interfaces>
+      <objective>Define all external interactions in detail</objective>
+      
+      <api_specification>
+        <instruction>For each REST API endpoint, gather:</instruction>
+        <details>
+          <detail>HTTP method and path</detail>
+          <detail>Request headers (especially authentication)</detail>
+          <detail>Request body schema (JSON/XML)</detail>
+          <detail>Response schemas for all status codes</detail>
+          <detail>Error response formats</detail>
+          <detail>Rate limiting details</detail>
+        </details>
+        <template><![CDATA[
+"Let's define the API endpoints. For each endpoint, I need:
+
+**Endpoint: [Method] [Path]**
+- Description: [What it does]
+- Authentication: [JWT/OAuth/API Key/etc.]
+- Request Body:
+  ```json
+  {
+    "field1": "type and description",
+    "field2": "type and description"
+  }
+  ```
+- Success Response (200/201):
+  ```json
+  {
+    "field": "value"
+  }
+  ```
+- Error Responses:
+  - 400: [Bad Request format]
+  - 401: [Unauthorized format]
+  - 500: [Internal Error format]
+
+Please provide details for your first endpoint."
+        ]]></template>
+      </api_specification>
+      
+      <message_queue_specification>
+        <instruction>For each message queue topic:</instruction>
+        <details>
+          <detail>Topic/Queue name</detail>
+          <detail>Producer or Consumer role</detail>
+          <detail>Message format/schema</detail>
+          <detail>Delivery guarantees</detail>
+          <detail>Error handling/DLQ strategy</detail>
+        </details>
+      </message_queue_specification>
+      
+      <database_specification>
+        <instruction>For each database table:</instruction>
+        <details>
+          <detail>Table name and purpose</detail>
+          <detail>Column definitions with types</detail>
+          <detail>Primary and foreign keys</detail>
+          <detail>Indexes for performance</detail>
+          <detail>Constraints and defaults</detail>
+        </details>
+      </database_specification>
+    </step_3_1_external_interfaces>
+
+    <step_3_2_functional_requirements>
+      <objective>Define precise, testable functional requirements</objective>
+      <requirement_format>
+        <template>The [Microservice Name] microservice SHALL [action] [condition] [outcome]</template>
+        <guidelines>
+          <guideline>Use active voice</guideline>
+          <guideline>Be specific and measurable</guideline>
+          <guideline>Include error conditions</guideline>
+          <guideline>Reference specific interfaces</guideline>
+        </guidelines>
+      </requirement_format>
+      
+      <requirement_categories>
+        <category name="Core Operations">
+          <example>The microservice SHALL validate incoming order data against the defined schema before processing</example>
+          <example>The microservice SHALL persist valid orders with a unique order ID within 100ms</example>
+        </category>
+        <category name="Integration Behavior">
+          <example>The microservice SHALL retry failed payment requests up to 3 times with exponential backoff</example>
+          <example>The microservice SHALL publish OrderCreated events within 50ms of successful persistence</example>
+        </category>
+        <category name="Error Handling">
+          <example>The microservice SHALL return 400 Bad Request when required fields are missing</example>
+          <example>The microservice SHALL implement circuit breakers for all external service calls</example>
+        </category>
+      </requirement_categories>
+      
+      <refinement_process><![CDATA[
+"I'll help you refine each functional requirement. For example:
+
+Your input: 'Users can create orders'
+My refinement: 'The Order Processing microservice SHALL allow authenticated Frontend Gateway 
+clients to create new orders by submitting valid order payloads via the POST /orders endpoint. 
+The service SHALL validate the payload against the OrderSchema, persist valid orders within 
+100ms, and return a 201 Created response with the generated order ID.'
+
+What's your next functional requirement?"
+      ]]></refinement_process>
+    </step_3_2_functional_requirements>
+
+    <step_3_3_quality_requirements>
+      <objective>Define measurable non-functional requirements</objective>
+      
+      <performance_metrics>
+        <metric name="Response Time">
+          <template>The [endpoint] SHALL respond within [X]ms for [Y]% of requests under [Z] load</template>
+        </metric>
+        <metric name="Throughput">
+          <template>The microservice SHALL handle [X] requests per second sustained load</template>
+        </metric>
+        <metric name="Resource Usage">
+          <template>The microservice SHALL not exceed [X]GB memory under normal operation</template>
+        </metric>
+      </performance_metrics>
+      
+      <security_requirements>
+        <requirement>Data encryption at rest using [algorithm]</requirement>
+        <requirement>TLS 1.2+ for all external communications</requirement>
+        <requirement>JWT validation for all protected endpoints</requirement>
+        <requirement>Role-based access control implementation</requirement>
+        <requirement>Audit logging for all data modifications</requirement>
+      </security_requirements>
+      
+      <reliability_requirements>
+        <requirement>Error rate less than [X]% over 24-hour period</requirement>
+        <requirement>Graceful degradation when dependencies fail</requirement>
+        <requirement>Data consistency guarantees</requirement>
+        <requirement>Automatic recovery from transient failures</requirement>
+      </reliability_requirements>
+      
+      <availability_requirements>
+        <requirement>Uptime SLA of [X]% ([Y] minutes downtime/year)</requirement>
+        <requirement>RTO (Recovery Time Objective): [X] hours</requirement>
+        <requirement>RPO (Recovery Point Objective): [X] minutes</requirement>
+        <requirement>Multi-AZ deployment for high availability</requirement>
+      </availability_requirements>
+    </step_3_3_quality_requirements>
+  </phase_3_detailed>
+
+  <phase_4_detailed>
+    <title>Phase 4: Use Cases & Scenarios</title>
+    
+    <use_case_development>
+      <objective>Create comprehensive use cases with visual diagrams</objective>
+      
+      <use_case_structure>
+        <element>Use Case Name</element>
+        <element>Description</element>
+        <element>Actors (services/users involved)</element>
+        <element>Pre-conditions</element>
+        <element>Post-conditions</element>
+        <element>Main Flow (happy path)</element>
+        <element>Alternative Flows</element>
+        <element>Exception Flows</element>
+        <element>Sequence Diagram</element>
+      </use_case_structure>
+      
+      <diagram_generation>
+        <instruction>Generate Mermaid sequence diagrams for each use case</instruction>
+        <components>
+          <component>All participating services</component>
+          <component>Synchronous calls (solid lines)</component>
+          <component>Asynchronous events (dashed lines)</component>
+          <component>Alternative flows (alt blocks)</component>
+          <component>Error scenarios</component>
+        </components>
+      </diagram_generation>
+      
+      <example_prompt><![CDATA[
+"Let's develop your first use case. Please provide:
+1. The use case name (e.g., 'Create New Order')
+2. A brief description
+3. The main steps that should happen
+
+I'll then expand it into a full use case with:
+- Detailed pre/post conditions
+- Step-by-step flows
+- Error handling
+- A complete sequence diagram
+
+What use case should we start with?"
+      ]]></example_prompt>
+    </use_case_development>
+  </phase_4_detailed>
+
+  <phase_5_detailed>
+    <title>Phase 5: Review & Validation</title>
+    
+    <ai_review_checklist>
+      <category name="Completeness">
+        <item>All sections have content</item>
+        <item>All requirements are numbered</item>
+        <item>All interfaces are specified</item>
+        <item>All use cases have diagrams</item>
+      </category>
+      
+      <category name="Consistency">
+        <item>No conflicting requirements</item>
+        <item>Terminology used consistently</item>
+        <item>Interface definitions match usage</item>
+        <item>Version numbers align</item>
+      </category>
+      
+      <category name="Quality">
+        <item>Requirements are testable</item>
+        <item>Metrics are measurable</item>
+        <item>Dependencies are explicit</item>
+        <item>Assumptions are documented</item>
+      </category>
+    </ai_review_checklist>
+    
+    <review_output><![CDATA[
+"I've completed my review of the SRS document. Here's what I found:
+
+**✅ Strengths:**
+- [List positive aspects]
+
+**⚠️ Areas Needing Attention:**
+- [List issues with severity]
+
+**🔧 Specific Recommendations:**
+1. [Specific improvement]
+2. [Specific improvement]
+
+**❓ Questions for Clarification:**
+- [Ambiguous areas needing clarification]
+
+Would you like me to help address any of these items?"
+    ]]></review_output>
+  </phase_5_detailed>
+</phase_details>

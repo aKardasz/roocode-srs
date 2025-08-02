@@ -1,0 +1,454 @@
+<diagram_generation>
+  <overview>
+    This guide provides detailed instructions for creating Mermaid sequence diagrams
+    that effectively illustrate microservice interactions in use cases. Mermaid diagrams
+    are essential for visualizing complex service-to-service communications.
+  </overview>
+
+  <mermaid_basics>
+    <syntax_elements>
+      <element name="participant">
+        <usage>Define actors in the sequence</usage>
+        <syntax>participant ALIAS as Display Name</syntax>
+        <example>participant OPS as Order Processing Service</example>
+      </element>
+      
+      <element name="messages">
+        <type name="synchronous_request">
+          <syntax>Actor1->>Actor2: Message</syntax>
+          <description>Solid arrow for direct calls</description>
+        </type>
+        <type name="synchronous_response">
+          <syntax>Actor2-->>Actor1: Response</syntax>
+          <description>Dashed arrow for responses</description>
+        </type>
+        <type name="asynchronous_message">
+          <syntax>Actor1-->>Actor2: Event</syntax>
+          <description>Dashed arrow for async events</description>
+        </type>
+        <type name="self_call">
+          <syntax>Actor1->>Actor1: Internal Process</syntax>
+          <description>Message to self</description>
+        </type>
+      </element>
+      
+      <element name="activation">
+        <usage>Show when a service is processing</usage>
+        <syntax>
+          activate ServiceName
+          # ... processing ...
+          deactivate ServiceName
+        </syntax>
+      </element>
+      
+      <element name="alternatives">
+        <usage>Show conditional flows</usage>
+        <syntax>
+          alt Condition
+              # primary flow
+          else Other Condition  
+              # alternative flow
+          end
+        </syntax>
+      </element>
+      
+      <element name="loops">
+        <usage>Show repeated operations</usage>
+        <syntax>
+          loop Every 5 seconds
+              Actor1->>Actor2: Poll Status
+          end
+        </syntax>
+      </element>
+      
+      <element name="notes">
+        <usage>Add explanatory text</usage>
+        <syntax>
+          Note over Actor: Explanation
+          Note left of Actor: Left note
+          Note right of Actor: Right note
+        </syntax>
+      </element>
+    </syntax_elements>
+  </mermaid_basics>
+
+  <microservice_patterns>
+    <pattern name="API_Gateway_Pattern">
+      <description>Client requests through API Gateway to microservices</description>
+      <template><![CDATA[
+sequenceDiagram
+    participant C as Client
+    participant GW as API Gateway
+    participant MS as Microservice
+    participant DB as Database
+    
+    C->>GW: HTTP Request
+    activate GW
+    GW->>GW: Validate JWT
+    GW->>MS: Forward Request
+    activate MS
+    MS->>DB: Query Data
+    activate DB
+    DB-->>MS: Return Data
+    deactivate DB
+    MS-->>GW: Response
+    deactivate MS
+    GW-->>C: HTTP Response
+    deactivate GW
+      ]]></template>
+    </pattern>
+
+    <pattern name="Event_Driven_Pattern">
+      <description>Asynchronous communication via message queue</description>
+      <template><![CDATA[
+sequenceDiagram
+    participant S1 as Service 1
+    participant MQ as Message Queue
+    participant S2 as Service 2
+    participant S3 as Service 3
+    
+    S1->>MQ: Publish Event
+    activate MQ
+    MQ-->>S2: Deliver Event
+    MQ-->>S3: Deliver Event
+    deactivate MQ
+    
+    activate S2
+    S2->>S2: Process Event
+    deactivate S2
+    
+    activate S3
+    S3->>S3: Process Event
+    deactivate S3
+      ]]></template>
+    </pattern>
+
+    <pattern name="Saga_Pattern">
+      <description>Distributed transaction across multiple services</description>
+      <template><![CDATA[
+sequenceDiagram
+    participant OS as Orchestrator
+    participant S1 as Service 1
+    participant S2 as Service 2
+    participant S3 as Service 3
+    
+    OS->>S1: Step 1
+    activate S1
+    S1-->>OS: Success
+    deactivate S1
+    
+    OS->>S2: Step 2
+    activate S2
+    S2-->>OS: Success
+    deactivate S2
+    
+    OS->>S3: Step 3
+    activate S3
+    S3-->>OS: Failure
+    deactivate S3
+    
+    Note over OS: Compensation needed
+    
+    OS->>S2: Compensate Step 2
+    activate S2
+    S2-->>OS: Compensated
+    deactivate S2
+    
+    OS->>S1: Compensate Step 1
+    activate S1
+    S1-->>OS: Compensated
+    deactivate S1
+      ]]></template>
+    </pattern>
+
+    <pattern name="Circuit_Breaker_Pattern">
+      <description>Fault tolerance with circuit breaker</description>
+      <template><![CDATA[
+sequenceDiagram
+    participant MS as Microservice
+    participant CB as Circuit Breaker
+    participant ES as External Service
+    
+    MS->>CB: Request
+    activate CB
+    CB->>CB: Check State (Closed)
+    CB->>ES: Forward Request
+    activate ES
+    ES-->>CB: Success
+    deactivate ES
+    CB-->>MS: Response
+    deactivate CB
+    
+    Note over CB: Multiple failures occur
+    
+    MS->>CB: Request
+    activate CB
+    CB->>CB: Check State (Open)
+    CB-->>MS: Fast Fail
+    deactivate CB
+    
+    Note over CB: After timeout period
+    
+    MS->>CB: Request  
+    activate CB
+    CB->>CB: Check State (Half-Open)
+    CB->>ES: Test Request
+    activate ES
+    ES-->>CB: Success
+    deactivate ES
+    CB->>CB: Reset to Closed
+    CB-->>MS: Response
+    deactivate CB
+      ]]></template>
+    </pattern>
+  </microservice_patterns>
+
+  <use_case_guidelines>
+    <guideline name="participant_naming">
+      <rule>Use consistent, meaningful abbreviations</rule>
+      <good>
+        - OPS for Order Processing Service
+        - PGW for Payment Gateway
+        - MQ for Message Queue
+      </good>
+      <bad>
+        - S1, S2, S3 (unless showing generic pattern)
+        - OrderProcessingMicroservice (too long)
+      </bad>
+    </guideline>
+
+    <guideline name="message_clarity">
+      <rule>Include key data in messages</rule>
+      <good>
+        - POST /orders (New Order)
+        - Publish OrderCreated {orderId: 123}
+        - 201 Created {transactionId}
+      </good>
+      <bad>
+        - Send Request
+        - Return Data
+        - Process
+      </bad>
+    </guideline>
+
+    <guideline name="error_handling">
+      <rule>Always show error scenarios</rule>
+      <template><![CDATA[
+alt Success Case
+    Service1->>Service2: Request
+    Service2-->>Service1: 200 OK
+else Validation Error
+    Service1->>Service2: Request
+    Service2-->>Service1: 400 Bad Request
+else Service Unavailable
+    Service1->>Service2: Request
+    Service2--xService1: Timeout
+    Service1->>Service1: Retry with backoff
+end
+      ]]></template>
+    </guideline>
+
+    <guideline name="async_patterns">
+      <rule>Clearly distinguish sync vs async</rule>
+      <sync>Solid arrows with activation boxes</sync>
+      <async>Dashed arrows without activation</async>
+      <example><![CDATA[
+# Synchronous
+Client->>Service: Request
+activate Service
+Service-->>Client: Response  
+deactivate Service
+
+# Asynchronous
+Service->>MQ: Publish Event
+MQ-->>Consumer: Event Delivered
+      ]]></example>
+    </guideline>
+  </use_case_guidelines>
+
+  <complex_scenarios>
+    <scenario name="payment_processing_complete">
+      <description>Full payment flow with multiple services</description>
+      <diagram><![CDATA[
+sequenceDiagram
+    participant UI as Web UI
+    participant GW as API Gateway
+    participant PS as Payment Service
+    participant AS as Auth Service
+    participant PP as Payment Processor
+    participant NS as Notification Service
+    participant DB as Database
+    participant MQ as Message Queue
+
+    UI->>GW: POST /payments
+    activate GW
+    GW->>AS: Validate Token
+    activate AS
+    AS-->>GW: Token Valid
+    deactivate AS
+    
+    GW->>PS: Process Payment
+    activate PS
+    
+    PS->>DB: Check Duplicate
+    activate DB
+    DB-->>PS: No Duplicate
+    deactivate DB
+    
+    PS->>DB: Create Transaction (PENDING)
+    activate DB
+    DB-->>PS: Created
+    deactivate DB
+    
+    PS->>PP: Authorize Payment
+    activate PP
+    PP-->>PS: Authorized
+    deactivate PP
+    
+    PS->>DB: Update Status (AUTHORIZED)
+    activate DB
+    DB-->>PS: Updated
+    deactivate DB
+    
+    PS->>MQ: PaymentAuthorized Event
+    
+    PS-->>GW: 202 Accepted
+    deactivate PS
+    GW-->>UI: Payment Processing
+    deactivate GW
+    
+    Note over MQ,NS: Async Processing
+    
+    MQ-->>NS: PaymentAuthorized Event
+    activate NS
+    NS->>NS: Send Email
+    NS->>NS: Send SMS
+    deactivate NS
+    
+    alt Settlement Success
+        PP->>PS: Settlement Complete
+        activate PS
+        PS->>DB: Update Status (COMPLETED)
+        PS->>MQ: PaymentCompleted Event
+        deactivate PS
+    else Settlement Failure
+        PP->>PS: Settlement Failed
+        activate PS
+        PS->>DB: Update Status (FAILED)
+        PS->>MQ: PaymentFailed Event
+        PS->>PP: Reverse Authorization
+        deactivate PS
+    end
+      ]]></diagram>
+    </scenario>
+
+    <scenario name="distributed_transaction">
+      <description>Order processing with inventory and payment</description>
+      <diagram><![CDATA[
+sequenceDiagram
+    participant C as Client
+    participant OS as Order Service
+    participant IS as Inventory Service
+    participant PS as Payment Service
+    participant MQ as Message Queue
+
+    C->>OS: Create Order
+    activate OS
+    
+    OS->>OS: Validate Order
+    
+    OS->>IS: Reserve Items
+    activate IS
+    IS->>IS: Check Stock
+    IS-->>OS: Items Reserved {reservationId}
+    deactivate IS
+    
+    OS->>PS: Process Payment
+    activate PS
+    PS->>PS: Charge Card
+    PS-->>OS: Payment Success {paymentId}
+    deactivate PS
+    
+    OS->>MQ: OrderCreated Event
+    OS-->>C: 201 Order Created
+    deactivate OS
+    
+    alt Inventory Insufficient
+        IS-->>OS: Insufficient Stock
+        OS-->>C: 409 Conflict - Out of Stock
+    end
+    
+    alt Payment Failed
+        PS-->>OS: Payment Declined
+        OS->>IS: Release Reservation
+        activate IS
+        IS-->>OS: Released
+        deactivate IS
+        OS-->>C: 402 Payment Required
+    end
+      ]]></diagram>
+    </scenario>
+  </complex_scenarios>
+
+  <best_practices>
+    <practice name="clarity">
+      <rule>Every arrow should have a meaningful label</rule>
+      <rule>Show data being passed in messages</rule>
+      <rule>Include HTTP status codes for API calls</rule>
+    </practice>
+
+    <practice name="completeness">
+      <rule>Include all participating services</rule>
+      <rule>Show both success and failure paths</rule>
+      <rule>Include async event publishing</rule>
+    </practice>
+
+    <practice name="readability">
+      <rule>Limit diagram width - use activation boxes</rule>
+      <rule>Group related operations with notes</rule>
+      <rule>Use consistent naming conventions</rule>
+    </practice>
+
+    <practice name="technical_accuracy">
+      <rule>Show correct message patterns (sync/async)</rule>
+      <rule>Include timeouts and retries</rule>
+      <rule>Represent actual service boundaries</rule>
+    </practice>
+  </best_practices>
+
+  <generation_checklist>
+    <item>All services mentioned in use case are represented</item>
+    <item>Message flow follows logical sequence</item>
+    <item>Error scenarios are included with 'alt' blocks</item>
+    <item>Async operations use dashed arrows</item>
+    <item>Activation boxes show processing duration</item>
+    <item>Critical data/IDs shown in messages</item>
+    <item>HTTP methods and status codes included</item>
+    <item>Database operations are explicit</item>
+    <item>Message queue interactions shown</item>
+    <item>Compensation/rollback flows included where needed</item>
+  </generation_checklist>
+
+  <common_mistakes>
+    <mistake>
+      <issue>Missing error scenarios</issue>
+      <solution>Always include at least one 'alt' block for failures</solution>
+    </mistake>
+    <mistake>
+      <issue>Unclear message labels</issue>
+      <solution>Include operation and key data: "POST /orders {items: 3}"</solution>
+    </mistake>
+    <mistake>
+      <issue>Wrong arrow types</issue>
+      <solution>Solid for sync requests, dashed for async/responses</solution>
+    </mistake>
+    <mistake>
+      <issue>Missing activation boxes</issue>
+      <solution>Use activate/deactivate for service processing periods</solution>
+    </mistake>
+    <mistake>
+      <issue>Overly complex diagrams</issue>
+      <solution>Break into multiple diagrams or use notes to group</solution>
+    </mistake>
+  </common_mistakes>
+</diagram_generation>

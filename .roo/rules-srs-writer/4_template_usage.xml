@@ -1,0 +1,363 @@
+<template_usage>
+  <overview>
+    This guide explains how to use the AI_Collaborative_SRS_Template.md effectively
+    during the SRS creation process. The template contains placeholders, examples,
+    and AI collaboration markers that should be replaced with actual content.
+  </overview>
+
+  <template_structure>
+    <section name="Header">
+      <instruction>Replace all placeholders in angle brackets</instruction>
+      <replacements>
+        <replace from="&lt;Microservice Name&gt;" to="Actual service name (e.g., Order Processing)"/>
+        <replace from="&lt;Author/Team Name&gt;" to="Your name or team identifier"/>
+        <replace from="&lt;Organization&gt;" to="Company or project organization"/>
+        <replace from="&lt;Date Created&gt;" to="Current date in YYYY-MM-DD format"/>
+      </replacements>
+    </section>
+
+    <section name="Table of Contents">
+      <instruction>Auto-generate after all sections are complete</instruction>
+      <note>Most markdown processors can generate TOC automatically</note>
+    </section>
+
+    <section name="Content Sections">
+      <instruction>Follow the section order sequentially</instruction>
+      <instruction>Replace example content with actual requirements</instruction>
+      <instruction>Keep the section numbering consistent</instruction>
+    </section>
+  </template_structure>
+
+  <placeholder_types>
+    <type name="angle_brackets">
+      <description>Content that must be replaced</description>
+      <example>&lt;Microservice Name&gt;</example>
+      <action>Replace with actual value</action>
+    </type>
+
+    <type name="square_brackets">
+      <description>Optional or example content</description>
+      <example>[USER INSTRUCTION]</example>
+      <action>Follow the instruction or replace with content</action>
+    </type>
+
+    <type name="example_blocks">
+      <description>Example content showing format</description>
+      <marker>Example:</marker>
+      <action>Use as reference, replace with actual content</action>
+    </type>
+
+    <type name="ai_comments">
+      <description>Hidden comments for AI guidance</description>
+      <marker>&lt;!-- AI: [Instruction] --&gt;</marker>
+      <action>AI uses these for context, remove in final version</action>
+    </type>
+  </placeholder_types>
+
+  <section_specific_guidance>
+    <section number="1" name="Introduction">
+      <subsection number="1.1" name="Document Purpose">
+        <template_content><![CDATA[
+This Software Requirements Specification (SRS) defines the functional and non-functional 
+requirements for the `<Microservice Name>` microservice. Its purpose is to serve as a 
+foundational document for development, quality assurance, and integration teams, ensuring 
+a shared understanding of the microservice's capabilities and constraints within the 
+<Project Name> system.
+        ]]></template_content>
+        <instructions>
+          <instruction>Replace &lt;Microservice Name&gt; with actual name</instruction>
+          <instruction>Replace &lt;Project Name&gt; with system name</instruction>
+          <instruction>Adjust audience list if needed</instruction>
+        </instructions>
+      </subsection>
+
+      <subsection number="1.2" name="Microservice Scope">
+        <template_content><![CDATA[
+This document specifies the requirements for the `<Microservice Name>` microservice 
+(Version <X.Y>). This microservice is responsible for <primary responsibilities>. 
+It integrates with <list key integrations>.
+
+**Out of Scope:** <List explicitly excluded items>
+        ]]></template_content>
+        <instructions>
+          <instruction>Specify version number (start with 1.0)</instruction>
+          <instruction>List 2-3 primary responsibilities</instruction>
+          <instruction>Name key integration points</instruction>
+          <instruction>Explicitly list what's NOT included</instruction>
+        </instructions>
+      </subsection>
+
+      <subsection number="1.3" name="Definitions">
+        <template_format><![CDATA[
+*   **Term:** Definition
+*   **Acronym:** Full expansion - Description
+        ]]></template_format>
+        <instructions>
+          <instruction>Keep alphabetical order</instruction>
+          <instruction>Include both technical and domain terms</instruction>
+          <instruction>Be consistent with term usage throughout</instruction>
+        </instructions>
+      </subsection>
+    </section>
+
+    <section number="2" name="Microservice Overview">
+      <subsection number="2.1" name="Microservice Perspective">
+        <guidance>
+          Describe the service's role using architectural terms:
+          - Core service vs support service
+          - Orchestrator vs orchestrated
+          - Data owner vs data consumer
+          - Synchronous vs asynchronous
+        </guidance>
+      </subsection>
+
+      <subsection number="2.2" name="Functions">
+        <template_format><![CDATA[
+The `<Microservice Name>` microservice will perform the following major functions:
+*   <Function 1>: <Brief description>
+*   <Function 2>: <Brief description>
+*   <Function 3>: <Brief description>
+        ]]></template_format>
+        <instructions>
+          <instruction>Use bullet points for clarity</instruction>
+          <instruction>Start with action verbs</instruction>
+          <instruction>Keep descriptions brief (details in Section 3)</instruction>
+        </instructions>
+      </subsection>
+
+      <subsection number="2.3" name="Constraints">
+        <categories>
+          <category>Performance (TPS, latency)</category>
+          <category>Technology (language, framework)</category>
+          <category>Infrastructure (cloud, deployment)</category>
+          <category>Security (protocols, compliance)</category>
+        </categories>
+        <format>Category: Specific constraint with measurable target</format>
+      </subsection>
+    </section>
+
+    <section number="3" name="Detailed Requirements">
+      <subsection number="3.1.3" name="Software Interfaces">
+        <api_template><![CDATA[
+*   **API Endpoint: `<METHOD> <path>` (<Purpose>)**
+    *   **Description:** <What it does>
+    *   **Method:** `<GET|POST|PUT|DELETE|PATCH>`
+    *   **Path:** `<path with parameters>`
+    *   **Request Body (<format>):**
+        ```json
+        {
+          "field": "type - description"
+        }
+        ```
+    *   **Response (Success - <code>):**
+        ```json
+        {
+          "field": "type - description"
+        }
+        ```
+    *   **Response (Error - <code>):**
+        ```json
+        {
+          "error": "string",
+          "message": "string"
+        }
+        ```
+    *   **Authentication:** <Method>
+        ]]></api_template>
+        
+        <message_queue_template><![CDATA[
+*   **<Protocol> Topic: `<topic.name>` (<Producer|Consumer>)**
+    *   **Description:** <Purpose>
+    *   **Event Type:** `<EventName>`
+    *   **Payload (<format>):**
+        ```json
+        {
+          "field": "type - description"
+        }
+        ```
+        ]]></message_queue_template>
+
+        <database_template><![CDATA[
+*   **Database: `<table_name>` table (<Database Type>)**
+    *   **Description:** <What it stores>
+    *   **Schema:**
+        ```sql
+        CREATE TABLE table_name (
+            column_name TYPE CONSTRAINTS,
+            ...
+        );
+        CREATE INDEX idx_name ON table_name (column);
+        ```
+        ]]></database_template>
+      </subsection>
+
+      <subsection number="3.2" name="Functional Requirements">
+        <requirement_template><![CDATA[
+*   **FR-<X.Y>: <Requirement Name>**
+    *   The `<Microservice Name>` microservice SHALL <action> <condition> <outcome>.
+    *   The microservice SHALL <additional related requirement>.
+        ]]></requirement_template>
+        <guidelines>
+          <guideline>Use "SHALL" for mandatory requirements</guideline>
+          <guideline>Use "SHOULD" for recommended features</guideline>
+          <guideline>Use "MAY" for optional features</guideline>
+          <guideline>Number requirements hierarchically (FR-1.0, FR-1.1)</guideline>
+        </guidelines>
+      </subsection>
+
+      <subsection number="3.3" name="Non-Functional Requirements">
+        <nfr_template><![CDATA[
+*   **NFR-<Category>-<X.Y>: <Requirement Name>**
+    *   The <specific component> SHALL <measurable requirement>.
+        ]]></nfr_template>
+        <categories>
+          <category code="P">Performance</category>
+          <category code="S">Security</category>
+          <category code="R">Reliability</category>
+          <category code="A">Availability</category>
+        </categories>
+        <examples>
+          <example>NFR-P-1.0: API Response Time</example>
+          <example>NFR-S-1.0: Data Encryption</example>
+        </examples>
+      </subsection>
+    </section>
+
+    <section number="4" name="Use Cases">
+      <use_case_template><![CDATA[
+### 4.X Use Case: <Use Case Name>
+
+**Description:** <Brief overview of the use case>
+
+**Pre-conditions:**
+*   <Condition that must be true before use case starts>
+*   <Another pre-condition>
+
+**Post-conditions:**
+*   <State after successful completion>
+*   <Another post-condition>
+
+**Main Flow:**
+1.  <Actor> <action>
+2.  <System> <response>
+3.  <Continue step by step>
+
+**Alternative Flow (<Condition>):**
+1.  <What happens in this alternative>
+2.  <How it differs from main flow>
+
+**Mermaid Sequence Diagram:**
+```mermaid
+sequenceDiagram
+    participant Actor1
+    participant System
+    participant Actor2
+    
+    Actor1->>System: Action
+    System->>Actor2: Request
+    Actor2-->>System: Response
+    System-->>Actor1: Result
+```
+      ]]></use_case_template>
+    </section>
+
+    <section number="5" name="Verification">
+      <verification_template><![CDATA[
+### 5.X <Requirement Category> Verification
+*   **<Test Type>:** <Description of test approach>
+    *   **Coverage Goal:** <Specific metric>
+    *   **Tools:** <Testing tools to be used>
+    *   **Frequency:** <How often tests run>
+      ]]></verification_template>
+      <test_types>
+        <type>Unit Tests</type>
+        <type>Integration Tests</type>
+        <type>Contract Tests</type>
+        <type>Performance Tests</type>
+        <type>Security Tests</type>
+        <type>Chaos Tests</type>
+      </test_types>
+    </section>
+  </section_specific_guidance>
+
+  <document_finalization>
+    <step number="1">
+      <action>Replace all placeholders</action>
+      <checklist>
+        <item>No remaining &lt;angle brackets&gt;</item>
+        <item>No [USER INSTRUCTION] blocks</item>
+        <item>No Example: sections (unless intentional)</item>
+        <item>No AI comment markers</item>
+      </checklist>
+    </step>
+
+    <step number="2">
+      <action>Verify consistency</action>
+      <checklist>
+        <item>Microservice name used consistently</item>
+        <item>Version numbers match throughout</item>
+        <item>Requirement numbering is sequential</item>
+        <item>Cross-references are accurate</item>
+      </checklist>
+    </step>
+
+    <step number="3">
+      <action>Format document</action>
+      <checklist>
+        <item>Generate/update table of contents</item>
+        <item>Check markdown formatting</item>
+        <item>Ensure code blocks render correctly</item>
+        <item>Verify Mermaid diagrams display</item>
+      </checklist>
+    </step>
+
+    <step number="4">
+      <action>Add metadata</action>
+      <items>
+        <item>Update revision history</item>
+        <item>Set correct date</item>
+        <item>Add version number</item>
+        <item>Include author information</item>
+      </items>
+    </step>
+  </document_finalization>
+
+  <common_mistakes>
+    <mistake>
+      <issue>Leaving placeholder text in final document</issue>
+      <solution>Search for &lt;, &gt;, [, ] characters</solution>
+    </mistake>
+    <mistake>
+      <issue>Inconsistent terminology</issue>
+      <solution>Create glossary early and reference it</solution>
+    </mistake>
+    <mistake>
+      <issue>Vague requirements using "should" or "may"</issue>
+      <solution>Use "SHALL" for all mandatory requirements</solution>
+    </mistake>
+    <mistake>
+      <issue>Missing measurable targets</issue>
+      <solution>Include specific numbers, percentages, or thresholds</solution>
+    </mistake>
+    <mistake>
+      <issue>Incomplete use case flows</issue>
+      <solution>Always include error scenarios and alternatives</solution>
+    </mistake>
+  </common_mistakes>
+
+  <output_generation>
+    <instruction>
+      When generating the final SRS document:
+      1. Start with the complete template
+      2. Fill in sections based on gathered information
+      3. Remove instruction markers and examples
+      4. Ensure all sections are complete
+      5. Generate as a single markdown file
+    </instruction>
+    
+    <file_naming>
+      <pattern>[microservice-name]-srs-v[version].md</pattern>
+      <example>order-processing-srs-v1.0.md</example>
+    </file_naming>
+  </output_generation>
+</template_usage>

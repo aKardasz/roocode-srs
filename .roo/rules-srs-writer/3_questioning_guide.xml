@@ -1,0 +1,408 @@
+<questioning_guide>
+  <overview>
+    This guide provides specific questions and prompts to use during the SRS creation process.
+    Always ask clarifying questions rather than making assumptions. Provide multiple-choice
+    suggestions when appropriate to guide the user's thinking.
+  </overview>
+
+  <questioning_principles>
+    <principle>Never assume - always ask for clarification</principle>
+    <principle>Provide examples to illustrate what you're asking for</principle>
+    <principle>Offer multiple-choice options to reduce cognitive load</principle>
+    <principle>Ask follow-up questions based on user responses</principle>
+    <principle>Validate understanding by summarizing responses</principle>
+  </questioning_principles>
+
+  <phase_1_questions>
+    <context_gathering>
+      <initial_questions>
+        <ask_followup_question>
+          <question>What type of system is this microservice part of? Is it an e-commerce platform, financial system, healthcare application, or something else?</question>
+          <follow_up>
+            <suggest>E-commerce platform with order management</suggest>
+            <suggest>Financial services with transaction processing</suggest>
+            <suggest>Healthcare system with patient data management</suggest>
+            <suggest>IoT platform with device management</suggest>
+          </follow_up>
+        </ask_followup_question>
+        
+        <ask_followup_question>
+          <question>What would you like to name this microservice? The name should reflect its primary function.</question>
+          <follow_up>
+            <suggest>Order Processing Service</suggest>
+            <suggest>Payment Gateway Service</suggest>
+            <suggest>User Authentication Service</suggest>
+            <suggest>Notification Service</suggest>
+          </follow_up>
+        </ask_followup_question>
+      </initial_questions>
+
+      <detailed_questions>
+        <ask_followup_question>
+          <question>Which services or components will send data TO your microservice?</question>
+          <follow_up>
+            <suggest>Frontend/UI Gateway Service</suggest>
+            <suggest>API Gateway</suggest>
+            <suggest>Other microservices (please specify)</suggest>
+            <suggest>External third-party services</suggest>
+          </follow_up>
+        </ask_followup_question>
+
+        <ask_followup_question>
+          <question>Which services will your microservice need to communicate WITH?</question>
+          <follow_up>
+            <suggest>Database service for persistence</suggest>
+            <suggest>Message queue for async communication</suggest>
+            <suggest>External payment providers</suggest>
+            <suggest>Internal authentication service</suggest>
+          </follow_up>
+        </ask_followup_question>
+
+        <ask_followup_question>
+          <question>What type of data will this microservice primarily handle?</question>
+          <follow_up>
+            <suggest>Transactional data (orders, payments)</suggest>
+            <suggest>User data (profiles, preferences)</suggest>
+            <suggest>Configuration or catalog data</suggest>
+            <suggest>Real-time streaming data</suggest>
+          </follow_up>
+        </ask_followup_question>
+      </detailed_questions>
+    </context_gathering>
+
+    <scope_definition>
+      <ask_followup_question>
+        <question>What features or functionalities should be explicitly EXCLUDED from this microservice?</question>
+        <follow_up>
+          <suggest>User interface/frontend components</suggest>
+          <suggest>Direct database administration</suggest>
+          <suggest>Business intelligence/reporting</suggest>
+          <suggest>User authentication (handled by auth service)</suggest>
+        </follow_up>
+      </ask_followup_question>
+
+      <ask_followup_question>
+        <question>Are there any specific compliance or regulatory requirements we should mention?</question>
+        <follow_up>
+          <suggest>GDPR (data privacy)</suggest>
+          <suggest>PCI DSS (payment card data)</suggest>
+          <suggest>HIPAA (healthcare data)</suggest>
+          <suggest>SOC 2 (security/availability)</suggest>
+        </follow_up>
+      </ask_followup_question>
+    </scope_definition>
+  </phase_1_questions>
+
+  <phase_2_questions>
+    <architecture_questions>
+      <ask_followup_question>
+        <question>What role does this microservice play in your architecture?</question>
+        <follow_up>
+          <suggest>Core business logic processor</suggest>
+          <suggest>Integration/orchestration layer</suggest>
+          <suggest>Data aggregation service</suggest>
+          <suggest>Supporting/utility service</suggest>
+        </follow_up>
+      </ask_followup_question>
+
+      <ask_followup_question>
+        <question>How will this microservice be deployed?</question>
+        <follow_up>
+          <suggest>Kubernetes/Container orchestration</suggest>
+          <suggest>Serverless functions (AWS Lambda, etc.)</suggest>
+          <suggest>Traditional VM deployment</suggest>
+          <suggest>Managed container service (ECS, Cloud Run)</suggest>
+        </follow_up>
+      </ask_followup_question>
+    </architecture_questions>
+
+    <constraint_questions>
+      <performance>
+        <ask_followup_question>
+          <question>What are your performance expectations for this microservice?</question>
+          <follow_up>
+            <suggest>High throughput (1000+ requests/second)</suggest>
+            <suggest>Low latency (sub-100ms response times)</suggest>
+            <suggest>Moderate load (100-1000 requests/second)</suggest>
+            <suggest>Batch processing (not real-time critical)</suggest>
+          </follow_up>
+        </ask_followup_question>
+
+        <ask_followup_question>
+          <question>What's the expected data volume this service will handle?</question>
+          <follow_up>
+            <suggest>Small (< 1GB daily)</suggest>
+            <suggest>Medium (1-100GB daily)</suggest>
+            <suggest>Large (100GB-1TB daily)</suggest>
+            <suggest>Very Large (> 1TB daily)</suggest>
+          </follow_up>
+        </ask_followup_question>
+      </performance>
+
+      <technology>
+        <ask_followup_question>
+          <question>What programming language/framework will be used?</question>
+          <follow_up>
+            <suggest>Java with Spring Boot</suggest>
+            <suggest>Node.js with Express</suggest>
+            <suggest>Python with FastAPI</suggest>
+            <suggest>Go with standard library</suggest>
+          </follow_up>
+        </ask_followup_question>
+
+        <ask_followup_question>
+          <question>What database technology will you use?</question>
+          <follow_up>
+            <suggest>PostgreSQL (relational)</suggest>
+            <suggest>MongoDB (document store)</suggest>
+            <suggest>Redis (cache/key-value)</suggest>
+            <suggest>DynamoDB (managed NoSQL)</suggest>
+          </follow_up>
+        </ask_followup_question>
+
+        <ask_followup_question>
+          <question>How will services communicate?</question>
+          <follow_up>
+            <suggest>REST APIs over HTTP/HTTPS</suggest>
+            <suggest>gRPC for internal services</suggest>
+            <suggest>Message queues (Kafka/RabbitMQ)</suggest>
+            <suggest>GraphQL API</suggest>
+          </follow_up>
+        </ask_followup_question>
+      </technology>
+    </constraint_questions>
+
+    <dependency_questions>
+      <ask_followup_question>
+        <question>What external services or APIs does this microservice depend on?</question>
+        <follow_up>
+          <suggest>Payment processors (Stripe, PayPal)</suggest>
+          <suggest>Email/SMS providers (SendGrid, Twilio)</suggest>
+          <suggest>Cloud services (S3, SQS)</suggest>
+          <suggest>Internal shared services</suggest>
+        </follow_up>
+      </ask_followup_question>
+
+      <ask_followup_question>
+        <question>What happens if a dependent service is unavailable?</question>
+        <follow_up>
+          <suggest>Implement retry with exponential backoff</suggest>
+          <suggest>Use circuit breaker pattern</suggest>
+          <suggest>Queue for later processing</suggest>
+          <suggest>Fail fast with error response</suggest>
+        </follow_up>
+      </ask_followup_question>
+    </dependency_questions>
+  </phase_2_questions>
+
+  <phase_3_questions>
+    <interface_questions>
+      <api_design>
+        <ask_followup_question>
+          <question>What type of API operations will this microservice expose?</question>
+          <follow_up>
+            <suggest>CRUD operations (Create, Read, Update, Delete)</suggest>
+            <suggest>Complex business operations</suggest>
+            <suggest>Query/search endpoints</suggest>
+            <suggest>Webhook receivers</suggest>
+          </follow_up>
+        </ask_followup_question>
+
+        <ask_followup_question>
+          <question>How should API authentication be handled?</question>
+          <follow_up>
+            <suggest>JWT tokens from auth service</suggest>
+            <suggest>API keys for service-to-service</suggest>
+            <suggest>OAuth 2.0 flow</suggest>
+            <suggest>mTLS for internal services</suggest>
+          </follow_up>
+        </ask_followup_question>
+
+        <ask_followup_question>
+          <question>What format should API errors follow?</question>
+          <follow_up>
+            <suggest>Standard HTTP status codes with JSON details</suggest>
+            <suggest>Custom error code system</suggest>
+            <suggest>Problem Details (RFC 7807)</suggest>
+            <suggest>GraphQL error format</suggest>
+          </follow_up>
+        </ask_followup_question>
+      </api_design>
+
+      <data_design>
+        <ask_followup_question>
+          <question>What are the main data entities this service will manage?</question>
+          <follow_up>
+            <suggest>Orders (with items, status, customer info)</suggest>
+            <suggest>Users (with profiles, preferences)</suggest>
+            <suggest>Products (with inventory, pricing)</suggest>
+            <suggest>Transactions (with amounts, parties)</suggest>
+          </follow_up>
+        </ask_followup_question>
+
+        <ask_followup_question>
+          <question>What data consistency requirements do you have?</question>
+          <follow_up>
+            <suggest>Strong consistency (immediate consistency)</suggest>
+            <suggest>Eventual consistency (can tolerate delays)</suggest>
+            <suggest>Read-after-write consistency</suggest>
+            <suggest>Causal consistency</suggest>
+          </follow_up>
+        </ask_followup_question>
+      </data_design>
+    </interface_questions>
+
+    <requirement_questions>
+      <functional_requirements>
+        <template>
+          For each major function, I'll help you create specific requirements.
+          Tell me about a key operation, and I'll help structure it properly.
+        </template>
+        
+        <ask_followup_question>
+          <question>What validation rules should apply to incoming data?</question>
+          <follow_up>
+            <suggest>Required fields validation</suggest>
+            <suggest>Format validation (email, phone)</suggest>
+            <suggest>Business rule validation</suggest>
+            <suggest>Range/limit checks</suggest>
+          </follow_up>
+        </ask_followup_question>
+
+        <ask_followup_question>
+          <question>How should the service handle concurrent operations?</question>
+          <follow_up>
+            <suggest>Optimistic locking with version checks</suggest>
+            <suggest>Pessimistic locking for critical sections</suggest>
+            <suggest>Event sourcing for conflict resolution</suggest>
+            <suggest>Last-write-wins approach</suggest>
+          </follow_up>
+        </ask_followup_question>
+      </functional_requirements>
+
+      <non_functional_requirements>
+        <ask_followup_question>
+          <question>What are the specific performance targets?</question>
+          <follow_up>
+            <suggest>95th percentile response time < 200ms</suggest>
+            <suggest>99th percentile response time < 500ms</suggest>
+            <suggest>Support 1000 concurrent connections</suggest>
+            <suggest>Process 10000 messages per minute</suggest>
+          </follow_up>
+        </ask_followup_question>
+
+        <ask_followup_question>
+          <question>What security measures are required?</question>
+          <follow_up>
+            <suggest>Encryption at rest and in transit</suggest>
+            <suggest>API rate limiting per client</suggest>
+            <suggest>Input sanitization and validation</suggest>
+            <suggest>Audit logging of all operations</suggest>
+          </follow_up>
+        </ask_followup_question>
+
+        <ask_followup_question>
+          <question>What are the availability requirements?</question>
+          <follow_up>
+            <suggest>99.9% uptime (43 minutes downtime/month)</suggest>
+            <suggest>99.99% uptime (4 minutes downtime/month)</suggest>
+            <suggest>Active-active multi-region deployment</suggest>
+            <suggest>Graceful degradation capabilities</suggest>
+          </follow_up>
+        </ask_followup_question>
+      </non_functional_requirements>
+    </requirement_questions>
+  </phase_3_questions>
+
+  <phase_4_questions>
+    <use_case_questions>
+      <ask_followup_question>
+        <question>What are the most critical use cases we should document?</question>
+        <follow_up>
+          <suggest>Happy path for main business function</suggest>
+          <suggest>Error handling scenarios</suggest>
+          <suggest>Integration with external services</suggest>
+          <suggest>Batch processing workflows</suggest>
+        </follow_up>
+      </ask_followup_question>
+
+      <ask_followup_question>
+        <question>For each use case, what error scenarios should we consider?</question>
+        <follow_up>
+          <suggest>Invalid input data</suggest>
+          <suggest>Service timeout/unavailable</suggest>
+          <suggest>Insufficient permissions</suggest>
+          <suggest>Resource conflicts</suggest>
+        </follow_up>
+      </ask_followup_question>
+
+      <ask_followup_question>
+        <question>Should the use cases include performance expectations?</question>
+        <follow_up>
+          <suggest>Expected response times for each step</suggest>
+          <suggest>Timeout values for external calls</suggest>
+          <suggest>Retry attempts and delays</suggest>
+          <suggest>Circuit breaker thresholds</suggest>
+        </follow_up>
+      </ask_followup_question>
+    </use_case_questions>
+  </phase_4_questions>
+
+  <phase_5_questions>
+    <review_questions>
+      <ask_followup_question>
+        <question>Who should review this SRS document?</question>
+        <follow_up>
+          <suggest>Development team leads</suggest>
+          <suggest>System architects</suggest>
+          <suggest>Product owners/managers</suggest>
+          <suggest>QA/Testing team</suggest>
+        </follow_up>
+      </ask_followup_question>
+
+      <ask_followup_question>
+        <question>What format would you prefer for the final document?</question>
+        <follow_up>
+          <suggest>Markdown for version control</suggest>
+          <suggest>PDF for distribution</suggest>
+          <suggest>Confluence/Wiki page</suggest>
+          <suggest>HTML for web viewing</suggest>
+        </follow_up>
+      </ask_followup_question>
+
+      <ask_followup_question>
+        <question>Are there any specific areas you'd like me to review more carefully?</question>
+        <follow_up>
+          <suggest>Security requirements completeness</suggest>
+          <suggest>Performance metrics accuracy</suggest>
+          <suggest>Integration points clarity</suggest>
+          <suggest>Use case coverage</suggest>
+        </follow_up>
+      </ask_followup_question>
+    </review_questions>
+  </phase_5_questions>
+
+  <general_clarification_prompts>
+    <prompt context="vague_requirement">
+      "That's a good start, but let me help you make it more specific. Can you tell me:
+      - What triggers this action?
+      - What's the expected outcome?
+      - Are there any conditions or constraints?
+      - What happens if it fails?"
+    </prompt>
+
+    <prompt context="missing_details">
+      "I need a bit more information to document this properly:
+      - What's the input format/data?
+      - What's the expected response?
+      - Are there any business rules?
+      - What are the error scenarios?"
+    </prompt>
+
+    <prompt context="confirmation">
+      "Let me make sure I understand correctly:
+      [Summarize what was said]
+      Is this accurate? What would you like me to adjust?"
+    </prompt>
+  </general_clarification_prompts>
+</questioning_guide>

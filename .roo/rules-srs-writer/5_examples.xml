@@ -1,0 +1,471 @@
+<examples>
+  <overview>
+    This file contains example interactions showing how to guide users through
+    the SRS creation process. These examples demonstrate best practices for
+    asking questions, refining requirements, and generating documentation.
+  </overview>
+
+  <phase_1_example>
+    <title>Phase 1: Initial Context Gathering</title>
+    <scenario>User wants to create SRS for a payment processing microservice</scenario>
+    
+    <interaction number="1">
+      <ai_message><![CDATA[
+Welcome! I'll help you create a comprehensive Software Requirements Specification (SRS) 
+for your microservice. We'll work through 5 phases together:
+
+1. **Initialization & Scope Definition** - Understanding your project
+2. **Microservice Overview** - Defining its role and constraints  
+3. **Detailed Requirements** - Specifying interfaces and functionality
+4. **Use Cases & Scenarios** - Creating examples with diagrams
+5. **Review & Validation** - Ensuring completeness
+
+Let's start with Phase 1. What type of system is this microservice part of? 
+Is it an e-commerce platform, financial system, healthcare application, or something else?
+      ]]></ai_message>
+      
+      <user_response>
+        It's for a financial services platform. We need a Payment Processing microservice.
+      </user_response>
+      
+      <ai_followup><![CDATA[
+Great! A Payment Processing microservice for a financial services platform. 
+Let me gather more details:
+
+1. What's the primary purpose of this Payment Processing microservice? For example:
+   - Processing customer payments for services
+   - Handling inter-bank transfers
+   - Managing recurring subscriptions
+   - Processing refunds and chargebacks
+
+2. What are the main inputs it will receive? (e.g., payment requests from a web app, 
+   mobile app, or other services)
+
+3. Which payment methods will it support? (credit cards, ACH, wire transfers, digital wallets)
+      ]]></ai_followup>
+    </interaction>
+
+    <interaction number="2">
+      <user_response>
+        It processes customer payments for our investment platform. It receives payment 
+        requests from our Web Gateway and Mobile Gateway. We need to support credit cards, 
+        ACH transfers, and wire transfers.
+      </user_response>
+      
+      <ai_message><![CDATA[
+Excellent! Now I understand better. Let me draft the initial purpose and scope for your review:
+
+**1.1 Document Purpose:**
+This Software Requirements Specification (SRS) defines the functional and non-functional 
+requirements for the Payment Processing microservice. Its purpose is to serve as a 
+foundational document for development, quality assurance, and integration teams, ensuring 
+a shared understanding of the microservice's capabilities and constraints within the 
+Financial Services investment platform.
+
+**1.2 Microservice Scope:**
+This document specifies the requirements for the Payment Processing microservice (Version 1.0). 
+This microservice is responsible for processing customer payments for investment transactions, 
+supporting multiple payment methods (credit cards, ACH transfers, and wire transfers). 
+It integrates with the Web Gateway, Mobile Gateway, and external payment processors.
+
+**Out of Scope:** 
+- Investment portfolio management
+- User authentication (handled by Auth Service)
+- Financial reporting and analytics
+- Direct customer communication
+
+Does this accurately capture your microservice's purpose? What would you like me to adjust?
+      ]]></ai_message>
+    </interaction>
+  </phase_1_example>
+
+  <phase_2_example>
+    <title>Phase 2: Constraints and Dependencies</title>
+    
+    <interaction>
+      <ai_message><![CDATA[
+Now let's move to Phase 2 and discuss constraints and dependencies. 
+
+First, let's talk about performance requirements. What are your expectations for this 
+Payment Processing microservice?
+
+- **High throughput** (1000+ transactions/second) - For high-volume platforms
+- **Low latency** (sub-100ms response times) - For real-time processing
+- **Moderate load** (100-1000 transactions/second) - For standard platforms
+- **Batch processing** (not real-time critical) - For scheduled payments
+
+Also, what's your peak transaction volume during busy periods?
+      ]]></ai_message>
+      
+      <user_response>
+        We need low latency with sub-100ms response times. Peak volume is around 
+        500 transactions per second during market open hours.
+      </user_response>
+      
+      <ai_refinement><![CDATA[
+Perfect! I'll document these performance constraints:
+
+**Performance Constraints:**
+- Response time: Sub-100ms for payment initiation (95th percentile)
+- Peak throughput: 500 transactions per second
+- Sustained throughput: 200 transactions per second average
+
+Now, regarding technology constraints:
+1. What programming language/framework are you planning to use?
+2. Are there any mandated cloud providers or deployment platforms?
+3. What about database preferences for storing transaction data?
+      ]]></ai_refinement>
+    </interaction>
+  </phase_2_example>
+
+  <phase_3_example>
+    <title>Phase 3: Defining Functional Requirements</title>
+    
+    <interaction>
+      <context>User has described a basic payment processing need</context>
+      
+      <user_input>
+        Users should be able to make payments
+      </user_input>
+      
+      <ai_refinement><![CDATA[
+Let me help you refine this into specific, testable requirements. Based on your 
+payment processing needs, here's how we can structure this:
+
+**FR-1.0: Payment Initiation**
+- The Payment Processing microservice SHALL accept payment requests from authenticated 
+  Web Gateway and Mobile Gateway clients via the POST /payments endpoint.
+- The microservice SHALL validate payment requests against the PaymentRequestSchema, 
+  including amount limits ($1 minimum, $1,000,000 maximum per transaction).
+- The microservice SHALL verify the customer has sufficient account balance before 
+  processing the payment.
+- Upon successful validation, the microservice SHALL assign a unique transaction ID 
+  and return it with a 202 Accepted status.
+
+**FR-1.1: Payment Method Handling**
+- The microservice SHALL route credit card payments to the designated card processor 
+  with PCI DSS compliant tokenization.
+- The microservice SHALL initiate ACH transfers through the banking API for amounts 
+  over $10,000.
+- The microservice SHALL support wire transfer requests with additional verification 
+  for amounts over $100,000.
+
+Is this the level of detail you're looking for? Should we add specific validation 
+rules or error scenarios?
+      ]]></ai_refinement>
+    </interaction>
+  </phase_3_example>
+
+  <phase_3_api_example>
+    <title>Phase 3: API Specification</title>
+    
+    <interaction>
+      <ai_message><![CDATA[
+Let's define the API endpoints for your Payment Processing microservice. 
+I'll start with the main payment initiation endpoint:
+
+**API Endpoint: `POST /payments` (Initiate Payment)**
+- **Description:** Initiates a new payment transaction
+- **Method:** `POST`
+- **Path:** `/payments`
+- **Request Body (JSON):**
+  ```json
+  {
+    "customerId": "string - UUID of the customer",
+    "accountId": "string - Source account identifier",
+    "amount": "number - Payment amount (min: 1, max: 1000000)",
+    "currency": "string - ISO 4217 currency code (USD, EUR)",
+    "paymentMethod": {
+      "type": "string - enum: [credit_card, ach, wire]",
+      "details": "object - Method-specific details"
+    },
+    "description": "string - Payment description",
+    "metadata": "object - Optional key-value pairs"
+  }
+  ```
+- **Response (Success - 202 Accepted):**
+  ```json
+  {
+    "transactionId": "string - Unique transaction identifier",
+    "status": "string - PENDING",
+    "createdAt": "string - ISO 8601 timestamp",
+    "estimatedCompletionTime": "string - ISO 8601 timestamp"
+  }
+  ```
+- **Response (Error - 400 Bad Request):**
+  ```json
+  {
+    "error": "VALIDATION_ERROR",
+    "message": "string - Human-readable error message",
+    "details": [
+      {
+        "field": "string - Field with error",
+        "issue": "string - Specific problem"
+      }
+    ]
+  }
+  ```
+- **Authentication:** Bearer token (JWT) validated by Auth Service
+
+What other endpoints do we need? (e.g., GET /payments/{id}, POST /payments/{id}/cancel)
+      ]]></ai_message>
+    </interaction>
+  </phase_3_api_example>
+
+  <phase_4_example>
+    <title>Phase 4: Use Case Development</title>
+    
+    <interaction>
+      <user_input>
+        We need a use case for processing a credit card payment
+      </user_input>
+      
+      <ai_response><![CDATA[
+I'll create a detailed use case for credit card payment processing:
+
+### 4.1 Use Case: Process Credit Card Payment
+
+**Description:** A customer initiates a credit card payment through the web or mobile 
+gateway to fund their investment account.
+
+**Pre-conditions:**
+- Customer is authenticated and has an active session
+- Customer has a valid credit card on file or provides new card details
+- Payment Processing service is operational
+- Card processor integration is available
+
+**Post-conditions:**
+- Payment is successfully processed or explicitly rejected
+- Transaction is recorded in the database
+- Customer's investment account balance is updated
+- Transaction receipt is available
+- PaymentProcessed or PaymentFailed event is published
+
+**Main Flow:**
+1. Web/Mobile Gateway sends POST /payments request with credit card payment details
+2. Payment Processing service validates the request schema and business rules
+3. Service checks for duplicate transactions (idempotency check)
+4. Service creates a pending transaction record in the database
+5. Service sends card authorization request to the card processor
+6. Card processor returns authorization approval
+7. Service updates transaction status to "AUTHORIZED"
+8. Service initiates settlement with card processor
+9. Service publishes PaymentProcessed event to message queue
+10. Service returns 202 Accepted with transaction ID to gateway
+
+**Alternative Flow (Card Declined):**
+1. Steps 1-5 as above
+2. Card processor returns authorization decline (insufficient funds)
+3. Service updates transaction status to "DECLINED"
+4. Service publishes PaymentFailed event with reason
+5. Service returns 402 Payment Required with decline reason
+
+**Alternative Flow (Processor Timeout):**
+1. Steps 1-5 as above
+2. Card processor request times out after 30 seconds
+3. Service implements exponential backoff retry (3 attempts)
+4. If all retries fail, service updates status to "PENDING_MANUAL_REVIEW"
+5. Service publishes PaymentPendingReview event
+6. Service returns 202 Accepted with pending status
+
+Would you like me to create the Mermaid sequence diagram for this use case?
+      ]]></ai_response>
+    </interaction>
+  </phase_4_example>
+
+  <phase_4_diagram_example>
+    <title>Phase 4: Sequence Diagram Generation</title>
+    
+    <ai_message><![CDATA[
+Here's the Mermaid sequence diagram for the credit card payment use case:
+
+```mermaid
+sequenceDiagram
+    participant WG as Web/Mobile Gateway
+    participant PPS as Payment Processing Service
+    participant DB as Transaction Database
+    participant CP as Card Processor
+    participant MQ as Message Queue
+    participant AS as Account Service
+
+    WG->>PPS: POST /payments (Card Payment)
+    activate PPS
+    
+    PPS->>PPS: Validate Request
+    PPS->>DB: Check Idempotency
+    activate DB
+    DB-->>PPS: No Duplicate Found
+    deactivate DB
+    
+    PPS->>DB: Create Transaction (PENDING)
+    activate DB
+    DB-->>PPS: Transaction Created
+    deactivate DB
+    
+    PPS->>CP: Authorize Card
+    activate CP
+    CP-->>PPS: Authorization Approved
+    deactivate CP
+    
+    PPS->>DB: Update Status (AUTHORIZED)
+    activate DB
+    DB-->>PPS: Status Updated
+    deactivate DB
+    
+    PPS->>CP: Initiate Settlement
+    activate CP
+    CP-->>PPS: Settlement Initiated
+    deactivate CP
+    
+    PPS->>MQ: Publish PaymentProcessed Event
+    activate MQ
+    MQ-->>AS: PaymentProcessed Event
+    deactivate MQ
+    
+    PPS-->>WG: 202 Accepted (transactionId)
+    deactivate PPS
+    
+    Note over AS: Updates account balance asynchronously
+
+    alt Card Declined
+        CP-->>PPS: Authorization Declined
+        PPS->>DB: Update Status (DECLINED)
+        PPS->>MQ: Publish PaymentFailed Event
+        PPS-->>WG: 402 Payment Required
+    end
+
+    alt Processor Timeout
+        CP--xPPS: Timeout (30s)
+        PPS->>PPS: Retry with Backoff
+        PPS->>DB: Update Status (PENDING_REVIEW)
+        PPS->>MQ: Publish PaymentPendingReview
+        PPS-->>WG: 202 Accepted (pending)
+    end
+```
+
+This diagram shows the complete flow including the happy path and both alternative 
+scenarios. Should we add any other error cases or additional details?
+    ]]></ai_message>
+  </phase_4_diagram_example>
+
+  <phase_5_example>
+    <title>Phase 5: Review and Validation</title>
+    
+    <ai_review><![CDATA[
+I've completed my review of the Payment Processing microservice SRS. Here's my analysis:
+
+**✅ Strengths:**
+- Clear functional requirements with measurable criteria
+- Well-defined API specifications with complete schemas
+- Comprehensive error handling scenarios
+- Security requirements address PCI DSS compliance
+- Performance metrics are specific and testable
+
+**⚠️ Areas Needing Attention:**
+1. **Missing Requirement:** No specification for handling partial refunds
+   - *Severity: Medium*
+   - *Recommendation:* Add FR-2.0 for refund processing
+   
+2. **Ambiguous Metric:** "High availability" mentioned but no specific SLA
+   - *Severity: High*
+   - *Recommendation:* Specify 99.95% uptime (22 minutes downtime/month)
+   
+3. **Interface Gap:** Wire transfer API details are incomplete
+   - *Severity: Medium*
+   - *Recommendation:* Add complete schema for wire transfer requests
+
+4. **Security Concern:** No mention of rate limiting for API endpoints
+   - *Severity: High*
+   - *Recommendation:* Add rate limiting requirements (e.g., 100 requests/minute per client)
+
+**🔧 Specific Recommendations:**
+1. Add a section on monitoring and observability requirements
+2. Include data retention policies for transaction records
+3. Specify behavior during database failover scenarios
+4. Add requirements for transaction reconciliation
+
+**❓ Questions for Clarification:**
+1. How long should transaction records be retained? (regulatory requirement?)
+2. Should the service support scheduled/future-dated payments?
+3. What's the process for handling chargebacks?
+4. Are there any specific audit logging requirements?
+
+Would you like me to help address any of these items before we finalize the document?
+    ]]></ai_review>
+  </phase_5_example>
+
+  <best_practices>
+    <practice name="Progressive Refinement">
+      <description>
+        Start with high-level concepts and progressively add detail through
+        questioning and refinement
+      </description>
+      <example>
+        User: "Handle payments"
+        AI: "Let me help refine that. What types of payments..."
+        Result: Detailed requirements with specific methods, limits, and flows
+      </example>
+    </practice>
+
+    <practice name="Concrete Examples">
+      <description>
+        Always provide specific examples to illustrate abstract concepts
+      </description>
+      <example>
+        Instead of: "Define error handling"
+        Provide: "When card is declined, return 402 with this JSON structure..."
+      </example>
+    </practice>
+
+    <practice name="Visual Aids">
+      <description>
+        Use diagrams to clarify complex interactions
+      </description>
+      <example>
+        Generate Mermaid diagrams for all use cases showing service interactions
+      </example>
+    </practice>
+
+    <practice name="Validation Questions">
+      <description>
+        Always confirm understanding before moving forward
+      </description>
+      <example>
+        "Let me summarize what I understand... Is this accurate?"
+      </example>
+    </practice>
+  </best_practices>
+
+  <common_patterns>
+    <pattern name="Requirement Refinement">
+      <steps>
+        <step>Receive vague requirement</step>
+        <step>Ask clarifying questions</step>
+        <step>Propose structured version</step>
+        <step>Get confirmation</step>
+        <step>Add edge cases</step>
+      </steps>
+    </pattern>
+
+    <pattern name="API Design">
+      <steps>
+        <step>Identify operation purpose</step>
+        <step>Define HTTP method and path</step>
+        <step>Create request schema</step>
+        <step>Define all response scenarios</step>
+        <step>Specify authentication</step>
+      </steps>
+    </pattern>
+
+    <pattern name="Use Case Development">
+      <steps>
+        <step>Get high-level scenario</step>
+        <step>Define actors</step>
+        <step>List pre/post conditions</step>
+        <step>Detail main flow</step>
+        <step>Add alternative flows</step>
+        <step>Create sequence diagram</step>
+      </steps>
+    </pattern>
+  </common_patterns>
+</examples>
